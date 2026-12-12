@@ -1,0 +1,7 @@
+opencv-python
+pytesseract
+numpy
+torch
+transformers
+sentencepiece
+safetensors
