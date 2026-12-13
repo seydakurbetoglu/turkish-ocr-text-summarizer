@@ -4,7 +4,7 @@
 
 A small pipeline that reads **printed Turkish text from a photo** and produces a short **Turkish summary**: OpenCV preprocessing, Tesseract OCR, rule-based cleaning of the OCR output, and a fine-tuned mBART summarization model.
 
-Course project for Image Processing (Bitlis Eren University, fall 2025).
+Course project for Image Processing.
 
 ## Pipeline
 
