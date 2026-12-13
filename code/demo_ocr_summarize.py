@@ -26,7 +26,9 @@ def ocr_image_to_text(image_path: Path) -> str:
     """Verilen görüntüden temiz metin çıkar (OCR + önişleme)."""
     print(f"\n[+] Seçilen görüntü: {image_path.name}")
 
-    img = cv2.imread(str(image_path))
+    # cv2.imread cannot open paths with non-ASCII characters (e.g. "ı", "ş", "ü") on Windows,
+    # so the file is read with numpy and decoded with OpenCV instead.
+    img = cv2.imdecode(np.fromfile(str(image_path), dtype=np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         raise FileNotFoundError(f"Görüntü okunamadı: {image_path}")
 

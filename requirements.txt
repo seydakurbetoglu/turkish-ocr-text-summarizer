@@ -1,7 +1,8 @@
-opencv-python
-pytesseract
-numpy
-torch
-transformers
-sentencepiece
-safetensors
+# Developed with Python 3.10.11
+numpy==2.2.6
+opencv-python==4.12.0.88
+pytesseract==0.3.13
+torch==2.9.1
+transformers==4.57.3
+sentencepiece==0.2.1
+safetensors==0.7.0

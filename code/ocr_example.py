@@ -18,7 +18,9 @@ IMAGE_PATH = DATASET_DIR / IMAGE_NAME
 print(f"Görüntü yolu: {IMAGE_PATH}")
 
 # --- 3) Görüntüyü oku ---
-img = cv2.imread(str(IMAGE_PATH))
+# cv2.imread cannot open paths with non-ASCII characters (e.g. "ı", "ş", "ü") on Windows,
+# so the file is read with numpy and decoded with OpenCV instead.
+img = cv2.imdecode(np.fromfile(str(IMAGE_PATH), dtype=np.uint8), cv2.IMREAD_COLOR)
 if img is None:
     raise FileNotFoundError(f"Görüntü okunamadı: {IMAGE_PATH}")
 

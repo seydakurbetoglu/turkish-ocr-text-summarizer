@@ -16,7 +16,9 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 def ocr_clean_image(image_path: Path) -> Path:
     print(f"\n[+] İşleniyor: {image_path.name}")
 
-    img = cv2.imread(str(image_path))
+    # cv2.imread cannot open paths with non-ASCII characters (e.g. "ı", "ş", "ü") on Windows,
+    # so the file is read with numpy and decoded with OpenCV instead.
+    img = cv2.imdecode(np.fromfile(str(image_path), dtype=np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         raise FileNotFoundError(f"Görüntü okunamadı: {image_path}")
 

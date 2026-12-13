@@ -4,11 +4,11 @@
 
 A small pipeline that reads **printed Turkish text from a photo** and produces a short **Turkish summary**: OpenCV preprocessing, Tesseract OCR, rule-based cleaning of the OCR output, and a fine-tuned mBART summarization model.
 
-Course project for Image Processing.
+Course project for Image Processing (Bitlis Eren University, fall 2025).
 
 ## Pipeline
 
-1. **Preprocessing (OpenCV)**: resize if the image is taller than 2000 px, grayscale, Gaussian blur (5×5), adaptive Gaussian threshold (block size 31, C = 15), morphological opening and closing
+1. **Preprocessing (OpenCV)**: images are read with `np.fromfile` + `cv2.imdecode` (so Turkish characters in folder names work on Windows), resized if taller than 2000 px, grayscale, Gaussian blur (5×5), adaptive Gaussian threshold (block size 31, C = 15), morphological opening and closing
 2. **OCR**: Tesseract with the Turkish language pack (`--oem 3 --psm 4`)
 3. **Cleaning**: lines shorter than 5 characters or with fewer than 60% letters are dropped (the demo script also drops lines without lowercase letters and with at most one space)
 4. **Summarization**: a `facebook/mbart-large-cc25` model fine-tuned on the Turkish Wikipedia summarization dataset [`musabg/wikipedia-tr-summarization`](https://huggingface.co/datasets/musabg/wikipedia-tr-summarization) (fine-tuned in Google Colab). Input is truncated to 512 tokens, then beam search (4 beams), summary length 20–120 tokens, `no_repeat_ngram_size=3`, Turkish forced as the output language
@@ -21,6 +21,14 @@ Course project for Image Processing.
 | `code/ocr_all_images.py` | OCR + cleaning for every image in `dataset/`, saved to `outputs/texts/` |
 | `code/summarize_mbart.py` | summarizes every `outputs/texts/*_clean.txt` into `outputs/summaries/` (needs the model) |
 | `code/demo_ocr_summarize.py` | interactive demo: pick an image, see the OCR text and the summary in the terminal (needs the model) |
+
+## Example run
+
+`code/demo_ocr_summarize.py` on the synthetic sample image:
+
+![Demo](screenshots/demo.png)
+
+The OCR text matches the source exactly (a single clean synthetic image, so this is not a benchmark). The summary is fluent but flawed: it repeats "sessizdi" and adds a causal link ("çünkü") that the source never states.
 
 ## Data
 
@@ -41,7 +49,7 @@ The fine-tuned model (about 2.4 GB) does **not fit on GitHub and is not included
 ## Getting started
 
 1. Install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) **with the Turkish language pack (`tur`)**.
-2. Install the dependencies:
+2. Install the dependencies (developed with Python 3.10; versions are pinned in `requirements.txt`):
 
 ```bash
 python -m venv venv
