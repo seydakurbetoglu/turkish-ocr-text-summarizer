@@ -4,7 +4,7 @@
 
 **Basılı Türkçe metnin fotoğrafını** okuyup kısa bir **Türkçe özet** üreten küçük bir hat: OpenCV ile ön işleme, Tesseract OCR, OCR çıktısının kural tabanlı temizlenmesi ve fine-tune edilmiş mBART özetleme modeli.
 
-Görüntü İşleme dersi projesi (Bitlis Eren Üniversitesi, 2025 güz).
+Görüntü İşleme dersi projesi.
 
 ## İş akışı
 
